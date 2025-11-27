@@ -8252,7 +8252,7 @@
 1587557368 d:\cblegacy\codeblocks\wxwidgets-3.0.5\include\wx\univ\theme.h
 	"wx/string.h"
 
-1764232264 d:\olli github\nforce2twkr-wx\nforce2twkrmain.h
+1764240514 d:\olli github\nforce2twkr-wx\nforce2twkrmain.h
 	<string>
 	"Constants.h"
 	"Types.h"
@@ -8265,6 +8265,7 @@
 	"AppSettings.h"
 	"utils/ProfilesManager.h"
 	"panels/DramPanel.h"
+	"panels/Dram2Panel.h"
 	"panels/InfoPanel.h"
 	"panels/ChipsetPanel.h"
 
@@ -9703,7 +9704,7 @@
 1587557368 d:\cblegacy\codeblocks\wxwidgets-3.0.5\include\wx\position.h
 	"wx/gdicmn.h"
 
-1764232264 d:\olli github\nforce2twkr-wx\include\panels\drampanel.h
+1764240746 d:\olli github\nforce2twkr-wx\include\panels\drampanel.h
 	<vector>
 	<utility>
 	<wx/wx.h>
@@ -9721,7 +9722,7 @@
 	"wx/wx.h"
 	"Cpu.h"
 
-1764232264 d:\olli github\nforce2twkr-wx\include\panels\chipsetpanel.h
+1764239604 d:\olli github\nforce2twkr-wx\include\panels\chipsetpanel.h
 	"Constants.h"
 	"Cpu.h"
 	"components/TTimingComboBox.h"
@@ -9798,11 +9799,11 @@
 	"AppSettings.h"
 	"components/TReadonlyTextBox.h"
 
-1764232264 source:d:\olli github\nforce2twkr-wx\src\panels\chipsetpanel.cpp
+1764239595 source:d:\olli github\nforce2twkr-wx\src\panels\chipsetpanel.cpp
 	"ChipsetPanel.h"
 	"../../utils/Nforce2Pll.h"
 
-1764232264 source:d:\olli github\nforce2twkr-wx\src\panels\drampanel.cpp
+1764240566 source:d:\olli github\nforce2twkr-wx\src\panels\drampanel.cpp
 	"panels/DramPanel.h"
 	"Constants.h"
 	<wx/gbsizer.h>
@@ -9838,4 +9839,58 @@
 	"Utils.h"
 	"Constants.h"
 	"ols/OlsApiInitExt.h"
+
+1764237392 source:d:\olli github\nforce2twkr-wx\src\cpu.cpp
+	<math.h>
+	"Cpu.h"
+	"ols/OlsApiInitExt.h"
+	"Constants.h"
+	"../utils/CPUDetection.h"
+	"../utils/Utils.h"
+
+1764232264 d:\olli github\nforce2twkr-wx\utils\cpudetection.h
+	<algorithm>
+	<string>
+	<cctype>
+	<wx/string.h>
+	"Constants.h"
+
+1764240485 source:d:\olli github\nforce2twkr-wx\nforce2twkrmain.cpp
+	<windows.h>
+	"Nforce2TWKRMain.h"
+	<wx/aboutdlg.h>
+	<wx/intl.h>
+	<wx/string.h>
+	"ols/OlsApiInit.h"
+	"dialogs/ProfilePreloadWindow.h"
+	"dialogs/ProfileSaveWindow.h"
+	"dialogs/SettingsWindow.h"
+	"dialogs/ValidationBotWindow.h"
+	"Registers.h"
+
+1587557368 d:\cblegacy\codeblocks\wxwidgets-3.0.5\include\wx\aboutdlg.h
+	"wx/defs.h"
+	"wx/app.h"
+	"wx/icon.h"
+
+1764232264 d:\olli github\nforce2twkr-wx\include\ols\olsapiinit.h
+	"OlsDef.h"
+	"OlsApiInitDef.h"
+
+1764232264 d:\olli github\nforce2twkr-wx\include\ols\olsdef.h
+
+1764240752 d:\olli github\nforce2twkr-wx\include\panels\dram2panel.h
+	<vector>
+	<utility>
+	<wx/wx.h>
+	<wx/statbox.h>
+	"Types.h"
+	"components/CustomComboBox.h"
+	"components/TAdvancedEdit.h"
+	"components/TTimingComboBox.h"
+
+1764240772 source:d:\olli github\nforce2twkr-wx\src\panels\dram2panel.cpp
+	"panels/Dram2Panel.h"
+	"Constants.h"
+	<wx/gbsizer.h>
 

@@ -110,7 +110,7 @@ Nforce2TWKRFrame::Nforce2TWKRFrame(wxWindow* parent, wxWindowID id): cpu(NULL), 
     SetIcon(appIcon16x16);
     //SetClientSize(wxSize(380, 478));
     SetMaxClientSize(wxSize(380, -1));
-    SetTitle(_("VIA KT600 TWKR " + Utils::GetAppVersion()));
+    SetTitle(_("KT600 TWKR " + Utils::GetAppVersion()));
     Center(wxCENTER_ON_SCREEN);
 
     // MainPanel
@@ -123,11 +123,13 @@ Nforce2TWKRFrame::Nforce2TWKRFrame(wxWindow* parent, wxWindowID id): cpu(NULL), 
     }
 
     dramPanel = new DramPanel(mainTabs);
-    chipsetPanel = new ChipsetPanel(mainTabs, cpu);
+    dram2Panel = new Dram2Panel(mainTabs);
+    //chipsetPanel = new ChipsetPanel(mainTabs, cpu);
     infoPanel = new InfoPanel(mainTabs, cpu);
 
     mainTabs->AddPage(dramPanel, _T("DRAM"), true);
-    mainTabs->AddPage(chipsetPanel, _T("Chipset"));
+    mainTabs->AddPage(dram2Panel, _T("DRAM2"), true);
+    //mainTabs->AddPage(chipsetPanel, _T("Chipset"));
     mainTabs->AddPage(infoPanel, _T("Info"));
 
     // Set mainTabs as the main sizer for the frame
@@ -216,7 +218,7 @@ void Nforce2TWKRFrame::OnOpenSettings(wxCommandEvent& event) {
 void Nforce2TWKRFrame::OnAbout(wxCommandEvent& WXUNUSED(event)) {
     wxAboutDialogInfo aboutInfo;
     aboutInfo.SetIcon(appIcon48x48);
-    aboutInfo.SetName("NForce2 TWKR");
+    aboutInfo.SetName("KT600 TWKR");
     aboutInfo.SetVersion(Utils::GetAppVersion());
     aboutInfo.SetDescription(wxString::Format("Build %s, %s", Utils::GetBuildCount(), Utils::GetBuildDate()));
     aboutInfo.SetCopyright("(C) 2021-2024 Ivan Rusanov");

@@ -24,6 +24,7 @@ using namespace std;
 #include "AppSettings.h"
 #include "utils/ProfilesManager.h"
 #include "panels/DramPanel.h"
+#include "panels/Dram2Panel.h"
 #include "panels/InfoPanel.h"
 #include "panels/ChipsetPanel.h"
 
@@ -73,6 +74,7 @@ private:
     wxTaskBarIcon* trayIcon;
     wxStatusBar* statusBar;
     wxPanel* dramPanel;
+    wxPanel* dram2Panel;
     ChipsetPanel* chipsetPanel;
     wxPanel* infoPanel;
     wxNotebook* mainTabs;
