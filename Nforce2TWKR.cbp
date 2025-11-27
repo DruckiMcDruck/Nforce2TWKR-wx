@@ -2,7 +2,7 @@
 <CodeBlocks_project_file>
 	<FileVersion major="1" minor="6" />
 	<Project>
-		<Option title="Nforce2TWKR" />
+		<Option title="KT600TWKR" />
 		<Option platforms="Windows;" />
 		<Option pch_mode="2" />
 		<Option compiler="tdm-gcc_471_32bit" />
@@ -71,6 +71,7 @@
 		<Unit filename="Nforce2TWKRMain.h" />
 		<Unit filename="README.md" />
 		<Unit filename="include/AppSettings.h" />
+		<Unit filename="include/Constants-nf2.h" />
 		<Unit filename="include/Constants.h" />
 		<Unit filename="include/Cpu.h" />
 		<Unit filename="include/Registers.h" />
@@ -82,13 +83,13 @@
 		<Unit filename="include/dialogs/ProfileSaveWindow.h" />
 		<Unit filename="include/dialogs/ProfileWindowBase.h" />
 		<Unit filename="include/dialogs/SettingsWindow.h" />
-		<Unit filename="include/dialogs/ValidationBotWindow.h" />
 		<Unit filename="include/ols/OlsApi.h" />
 		<Unit filename="include/ols/OlsApiInit.h" />
 		<Unit filename="include/ols/OlsApiInitDef.h" />
 		<Unit filename="include/ols/OlsApiInitExt.h" />
 		<Unit filename="include/ols/OlsDef.h" />
 		<Unit filename="include/panels/ChipsetPanel.h" />
+		<Unit filename="include/panels/Dram2Panel.h" />
 		<Unit filename="include/panels/DramPanel.h" />
 		<Unit filename="include/panels/InfoPanel.h" />
 		<Unit filename="obj/Release/resource.res">
@@ -107,8 +108,8 @@
 		<Unit filename="src/dialogs/ProfileSaveWindow.cpp" />
 		<Unit filename="src/dialogs/ProfileWindowBase.cpp" />
 		<Unit filename="src/dialogs/SettingsWindow.cpp" />
-		<Unit filename="src/dialogs/ValidationBotWindow.cpp" />
 		<Unit filename="src/panels/ChipsetPanel.cpp" />
+		<Unit filename="src/panels/Dram2Panel.cpp" />
 		<Unit filename="src/panels/DramPanel.cpp" />
 		<Unit filename="src/panels/InfoPanel.cpp" />
 		<Unit filename="utils/AppSettings.h" />

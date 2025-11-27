@@ -8269,7 +8269,7 @@
 	"panels/InfoPanel.h"
 	"panels/ChipsetPanel.h"
 
-1764232264 d:\olli github\nforce2twkr-wx\include\constants.h
+1764265606 d:\olli github\nforce2twkr-wx\include\constants.h
 	"Types.h"
 
 1764232264 d:\olli github\nforce2twkr-wx\utils\utils.h
@@ -9752,7 +9752,7 @@
 
 1587557368 d:\cblegacy\codeblocks\wxwidgets-3.0.5\include\wx\msw\rcdefs.h
 
-1764243856 source:d:\olli github\nforce2twkr-wx\src\appsettings.cpp
+1764246162 source:d:\olli github\nforce2twkr-wx\src\appsettings.cpp
 	"AppSettings.h"
 
 1764232264 source:d:\olli github\nforce2twkr-wx\src\components\tadvancededit.cpp
@@ -9803,7 +9803,7 @@
 	"ChipsetPanel.h"
 	"../../utils/Nforce2Pll.h"
 
-1764240566 source:d:\olli github\nforce2twkr-wx\src\panels\drampanel.cpp
+1764261750 source:d:\olli github\nforce2twkr-wx\src\panels\drampanel.cpp
 	"panels/DramPanel.h"
 	"Constants.h"
 	<wx/gbsizer.h>
@@ -9840,7 +9840,7 @@
 	"Constants.h"
 	"ols/OlsApiInitExt.h"
 
-1764237392 source:d:\olli github\nforce2twkr-wx\src\cpu.cpp
+1764265741 source:d:\olli github\nforce2twkr-wx\src\cpu.cpp
 	<math.h>
 	"Cpu.h"
 	"ols/OlsApiInitExt.h"
@@ -9855,7 +9855,7 @@
 	<wx/string.h>
 	"Constants.h"
 
-1764245278 source:d:\olli github\nforce2twkr-wx\nforce2twkrmain.cpp
+1764265715 source:d:\olli github\nforce2twkr-wx\nforce2twkrmain.cpp
 	<windows.h>
 	"Nforce2TWKRMain.h"
 	<wx/aboutdlg.h>
@@ -9888,7 +9888,7 @@
 	"components/TAdvancedEdit.h"
 	"components/TTimingComboBox.h"
 
-1764240772 source:d:\olli github\nforce2twkr-wx\src\panels\dram2panel.cpp
+1764265764 source:d:\olli github\nforce2twkr-wx\src\panels\dram2panel.cpp
 	"panels/Dram2Panel.h"
 	"Constants.h"
 	<wx/gbsizer.h>

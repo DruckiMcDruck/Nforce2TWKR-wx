@@ -105,7 +105,7 @@ Nforce2TWKRFrame::Nforce2TWKRFrame(wxWindow* parent, wxWindowID id): cpu(NULL), 
     // Create main frame and menu bar
     Create(parent, id, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxDEFAULT_FRAME_STYLE & ~(wxRESIZE_BORDER | wxMAXIMIZE_BOX), _T("id"));
     SetIcon(appIcon16x16);
-    //SetClientSize(wxSize(380, 478));
+    //SetClientSize(wxSize(1580, 1878));
     SetMaxClientSize(wxSize(380, -1));
     SetTitle(_("KT600 TWKR " + Utils::GetAppVersion()));
     Center(wxCENTER_ON_SCREEN);
@@ -193,13 +193,13 @@ Nforce2TWKRFrame::~Nforce2TWKRFrame() {
 
 void Nforce2TWKRFrame::RefreshDramTimings() {
     Registers::ReadTimings(timingDefs, COUNT_OF(timingDefs));
-    Registers::ReadTimings(doubledTimingDefs, COUNT_OF(doubledTimingDefs));
-    Registers::ReadRomsipValues(romsipDefs, COUNT_OF(romsipDefs));
+    //Registers::ReadTimings(doubledTimingDefs, COUNT_OF(doubledTimingDefs));
+    //Registers::ReadRomsipValues(romsipDefs, COUNT_OF(romsipDefs));
 }
 
 void Nforce2TWKRFrame::RefreshChipsetTimings() {
     Registers::ReadTimings(chipsetTimingDefs, COUNT_OF(chipsetTimingDefs));
-    Registers::ReadTimings(s2kTimings, COUNT_OF(s2kTimings));
+    //Registers::ReadTimings(s2kTimings, COUNT_OF(s2kTimings));
 }
 
 void Nforce2TWKRFrame::OnQuit(wxCommandEvent& event) {
@@ -229,9 +229,10 @@ void Nforce2TWKRFrame::OnRefreshButtonClick(wxCommandEvent& event) {
     case 0:
         RefreshDramTimings();
         break;
-    case 1:
-        RefreshDramTimings();
-        break;
+    // hide dram2 tab
+    //case 1:
+    //    RefreshDramTimings();
+    //    break;
     case 2:
         RefreshChipsetTimings();
         chipsetPanel->Update();
@@ -247,16 +248,16 @@ void Nforce2TWKRFrame::OnRefreshButtonClick(wxCommandEvent& event) {
 void Nforce2TWKRFrame::OnApplyButtonClick(wxCommandEvent& event) {
     if (currentPageIndex == 0) {
         Registers::WriteTimings(timingDefs, COUNT_OF(timingDefs), false);
-        Registers::WriteTimings(doubledTimingDefs, COUNT_OF(doubledTimingDefs), true);
-        Registers::WriteRomsipValues(romsipDefs, COUNT_OF(romsipDefs));
+        //NF2 Registers::WriteTimings(doubledTimingDefs, COUNT_OF(doubledTimingDefs), true);
+        //NF2 Registers::WriteRomsipValues(romsipDefs, COUNT_OF(romsipDefs));
         Registers::WriteBurstMode(timingDefs, COUNT_OF(timingDefs));
-        Registers::WriteDriveStrengthMode(timingDefs, COUNT_OF(timingDefs));
+        //NF2 Registers::WriteDriveStrengthMode(timingDefs, COUNT_OF(timingDefs));
         RefreshDramTimings();
     }
 
     if (currentPageIndex == 1) {
         Registers::WriteTimings(chipsetTimingDefs, COUNT_OF(chipsetTimingDefs), false);
-        Registers::WriteTimings(s2kTimings, COUNT_OF(s2kTimings), false);
+        //NF2 Registers::WriteTimings(s2kTimings, COUNT_OF(s2kTimings), false);
         Registers::WriteBusDisconnect();
         cpu->WritePciFrequency(chipsetPanel->GetTargetPci() << 8 | 0xf);
         double targetFsb = chipsetPanel->GetTargetFsb();

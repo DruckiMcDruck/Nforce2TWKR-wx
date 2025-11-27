@@ -73,36 +73,39 @@ const int fid_codes[32] = {
 
 const timing_def_t timingDefs[] = {
     // name,                    b,  d,  f, reg, offset, bits
-    { "CAS",                    0,  0,  1, 0xB0,  4,  3 },
+    { "CAS",                    0,  0,  0, 0x64,  4,  2 }, // KT600
 
-    { "TRC",                    0,  0,  1, 0x90,  0,  5 },
-    { "TRFC",                   0,  0,  1, 0x90,  8,  5 },
-    { "TRAS",                   0,  0,  1, 0x90, 15,  4 },
-    { "TRCDR",                  0,  0,  1, 0x90, 20,  4 },
-    { "TRCDW",                  0,  0,  1, 0x90, 24,  4 },
-    { "TRP",                    0,  0,  1, 0x90, 28,  4 },
 
-    { "TDOE",                   0,  0,  1, 0x94, 28,  3 },
-    { "TRRD",                   0,  0,  1, 0x94, 24,  3 },
-    { "TWTP",                   0,  0,  1, 0x94, 20,  3 },
-    { "TWTR",                   0,  0,  1, 0x94, 16,  3 },
-    { "TREXT",                  0,  0,  1, 0x94, 12,  2 },
-    { "TRTP",                   0,  0,  1, 0x94,  8,  3 },
-    { "TRTW",                   0,  0,  1, 0x94,  4,  3 },
+    { "TRFC",                   0,  0,  0, 0x60,  0,  2 }, // KT600
+    { "TRAS",                   0,  0,  0, 0x64,  6,  2 }, // KT600
+    { "TRCD",                   0,  0,  0, 0x64,  0,  2 }, // KT600
+    { "TRP",                    0,  0,  0, 0x60,  6,  2 }, // KT600
 
-    { "CR",                     0,  0,  1, 0x84, 29,  1 },
-    { "TREF",                   0,  0,  1, 0x60,  0, 16 },
+    { "TAC",                    0,  0,  0, 0x64, 22,  1 }, // KT600
+    { "TWTR (DDR400)",          0,  0,  0, 0x6C,  0,  1 }, // KT600
+    { "TRTW",                   0,  0,  0, 0x68, 31,  1 }, // KT600
+    { "Burst Refresh",          0,  0,  0, 0x68, 30,  1 }, // KT600
 
-    { "AutoPrecharge",          0,  0,  1, 0x84, 17,  1 },
-    { "BurstMode",              0,  0,  1, 0xA0,  3,  1 },
-    //{ "DLLEnable",            0,  0,  1, 0xA4,  0,  1 },
-    { "DriveStrengthMode",      0,  0,  1, 0xA4,  1,  1 },
-    { "SuperBypass",            0,  0,  1, 0xFC,  0,  1 },
-    { "DataScavengedRate",      0,  0,  1, 0xF8,  2,  1 },
+    // CR is set per Bank -> special solution needed on KT600
+    //{ "CR",                     0,  0,  1, 0x84, 29,  1 },
 
-    { "FsbDramRatio",           0,  0,  3, 0x7C,  0,  8 },
+
+    { "TREF",                   0,  0,  0, 0x68, 28,  8 }, // KT600
+
+    { "Bank Interleave",       0,  0,  0, 0x64,  0,  2 }, // KT600
+    { "CS#/CKE Early Clk Sel", 0,  0,  0, 0x6C,  6,  2 }, // KT600
+    { "SCMD/MA Early Clk Sel", 0,  0,  0, 0x6C,  4,  2 }, // KT600
+    { "Rank Intrlv Set",       0,  0,  0, 0x6C,  2,  2 }, // KT600
+    { "Rank Intrlv En",        0,  0,  0, 0x6C,  1,  1 }, // KT600
+    //{ "AutoPrecharge",          0,  0,  0, 0x84, 17,  1 },
+    //{ "TRC",                    0,  0,  0, 0x90,  0,  5 },
+    //{ "DriveStrengthMode",      0,  0,  1, 0xA4,  1,  1 },
+    //{ "SuperBypass",            0,  0,  1, 0xFC,  0,  1 },
+    //{ "DataScavengedRate",      0,  0,  1, 0xF8,  2,  1 },
+    //{ "FsbDramRatio",           0,  0,  3, 0x7C,  0,  8 },
 };
 
+/* NF2
 const timing_def_t doubledTimingDefs[] = {
     { "DIMM0DrvStrA",           0,  0,  4, 0x64,  8,  4 },
     { "DIMM1DrvStrA",           0,  0,  4, 0x64, 24,  4 },
@@ -115,6 +118,7 @@ const timing_def_t doubledTimingDefs[] = {
     { "DIMM1SlewRate",          0,  0,  4, 0x64, 16,  4 },
     { "DIMM2SlewRate",          0,  0,  4, 0x7C,  0,  4 },
 };
+*/
 
 const timing_def_t chipsetTimingDefs[] = {
     // name,                    b,  d,  f, reg, offset, bits
@@ -137,6 +141,7 @@ const timing_def_t chipsetTimingDefs[] = {
     { "NTHRatio",               0,  1,  0, 0x95,  1,  3 },
 };
 
+/* NF2 Begin
 const timing_def_t s2kTimings[] = {
     // S2K Control 1 Register
     { "SYSDCIN_Delay",          0,  0,  0, 0xE4,  0,  4 },
@@ -169,49 +174,74 @@ const timing_def_t romsipDefs[] = {
     { "Romsip6F",               0,  0,  3, 0x6C, 24,  8 },
     { "Romsip74",               0,  0,  3, 0x74,  0,  8 },
 };
+ NF2 End */
 
+// KT600: Tref bits to set = (Tref / 16 ) - 1
 const vector<string> trefChoices = {
-    "16",
-    "32",
-    "64",
-    "128",
-    "388",
-    "516",
-    "648",
-    "776",
-    "780",
-    "908",
+    "Refresh Disabled",
     "1032",
     "1168",
     "1296",
-    "1536",
-    "1552",
-    "1560",
-    "1816",
-    "2048",
-    "2064",
-    "2336",
-    "2560",
-    "2592",
-    "3072",
-    "3120",
-    "3632",
-    "3684",
-    "4128",
-    "4196",
-    "4672",
-    "4708",
 };
 
+const vector<string> CSCKEEarlyClockChoices ={
+    "Latest",
+    "Later",
+    "Earlier",
+    "Earliest",
+};
+
+const vector<string> twtrChoices = {
+    "1",
+    "2",
+};
+const vector<string> trasChoices ={
+    "6",
+    "7",
+    "8",
+    "9",
+};
 const vector<string> tcasChoices = {
+    "1.5",
     "2.0",
     "2.5",
     "3.0",
 };
 
+const vector<string> trcdrpChoices ={
+    "2",
+    "3",
+    "4",
+    "5",
+};
+
+const vector<string> BankInterleaveChoices ={
+    "No Interleave",
+    "2-way",
+    "4-way",
+    "Reserved",
+};
+
 const vector<string> tcrChoices = {
-    "1T",
     "2T",
+    "1T",
+};
+
+const vector<string> tacChoices = {
+    "2",
+    "3",
+};
+
+const vector<string> twrChoices = {
+    "DDR333: 2; DDR400: 3",
+    "DDR333: 3; DDR400: 5",
+};
+
+const vector<string> trfcChoices = {
+    "12",
+    "13",
+    "14",
+    "15",
 };
 
 const vector<string> booleanChoices = {
@@ -222,21 +252,6 @@ const vector<string> booleanChoices = {
 const vector<string> booleanChoicesReversed = {
     "Enabled",
     "Disabled",
-};
-
-const vector<string> dataScavengedRateChoices = {
-    "Fast",
-    "Normal",
-};
-
-const vector<string> driveStrengthModeChoices = {
-    "Normal",
-    "Weak",
-};
-
-const vector<string> burstModeChoices = {
-    "Sequential",
-    "Interleave",
 };
 
 const vector<string> latencyChoices = {
@@ -263,5 +278,29 @@ const vector<string> pciLatencyChoices = {
     "224",
     "255",
 };
+
+// KT600 B0D0F0 Offset 50 - 52 - S2K Duty Cycle Adjust 1 - 3
+const vector<string> S2KRiseDelayChoices = {
+    "Normal Rise Delay",
+    "Delay Rise by 70ps",
+    "Delay Rise by 135ps",
+    "Delay Rise by 300ps",
+};
+
+const vector<string> S2KFallDelayChoices = {
+    "Normal Fall Delay",
+    "Delay Fall by 70ps",
+    "Delay Fall by 135ps",
+    "Delay Fall by 300ps",
+};
+
+// KT600 B0D0F0 Offset 50 - 52 - S2K Duty Cycle Adjust 4
+const vector<string> S2KAddrInClkDelayChoices = {
+    "AddrInClk earlier 300ps",
+    "AddrInClk earlier 150ps",
+    "AddrInClk & AddrIn same Delay",
+    "AddrInClk later 150ps",
+};
+
 
 #endif // CONSTANTS_H

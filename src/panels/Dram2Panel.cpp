@@ -135,13 +135,11 @@ void Dram2Panel::CreateRightStaticBoxes(wxSizer* dram2PanelSizer)
     advancedGridSizer->Add(new TTimingComboBox(advancedStaticBox, "SuperBypass", "", wxSize(85, 21), 0, 1, true, booleanChoicesArray), wxGBPosition(7, 1), wxGBSpan(1, 2));
 
     advancedGridSizer->Add(new wxStaticText(advancedStaticBox, wxID_ANY, "Data Scavenged Rate"), wxGBPosition(8, 0), wxGBSpan(1, 1), wxALIGN_CENTER_VERTICAL);
-    advancedGridSizer->Add(new TTimingComboBox(advancedStaticBox, "DataScavengedRate", "", wxSize(85, 21), 0, 1, true, Utils::ConvertToWxArrayString(dataScavengedRateChoices)), wxGBPosition(8, 1), wxGBSpan(1, 2));
 
     advancedGridSizer->Add(new wxStaticText(advancedStaticBox, wxID_ANY, "Drive Strength Mode"), wxGBPosition(9, 0), wxGBSpan(1, 1), wxALIGN_CENTER_VERTICAL);
-    advancedGridSizer->Add(new TTimingComboBox(advancedStaticBox, "DriveStrengthMode", "", wxSize(85, 21), 0, 1, true, Utils::ConvertToWxArrayString(driveStrengthModeChoices)), wxGBPosition(9, 1), wxGBSpan(1, 2));
 
     advancedGridSizer->Add(new wxStaticText(advancedStaticBox, wxID_ANY, "Burst Mode"), wxGBPosition(10, 0), wxGBSpan(1, 1), wxALIGN_CENTER_VERTICAL);
-    advancedGridSizer->Add(new TTimingComboBox(advancedStaticBox, "BurstMode", "", wxSize(85, 21), 0, 1, true, Utils::ConvertToWxArrayString(burstModeChoices)), wxGBPosition(10, 1), wxGBSpan(1, 2));
+    advancedGridSizer->Add(new TTimingComboBox(advancedStaticBox, "BurstMode", "", wxSize(85, 21), 0, 1, true, Utils::ConvertToWxArrayString(trasChoices)), wxGBPosition(10, 1), wxGBSpan(1, 2));
 
     staticBoxTopRight->Add(advancedGridSizer, 1, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, 5);
 

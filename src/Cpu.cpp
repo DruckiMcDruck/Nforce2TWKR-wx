@@ -42,7 +42,7 @@ unsigned int Cpu::GetFID() {
     unsigned int value;
 
     // Get actual FID from chipset
-    def = Utils::GetDefByName(s2kTimings, COUNT_OF(s2kTimings), "FID");
+    //NF2 def = Utils::GetDefByName(s2kTimings, COUNT_OF(s2kTimings), "FID");
     pciAddress = Utils::MakePciAddress(def.bus, def.device, def.fn, def.reg);
     regValue = Utils::ReadPciReg(pciAddress);
     // if value is 0011 (0x3), ratio is >= 12.5x (FID 0x3)

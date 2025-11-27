@@ -25,24 +25,24 @@ void DramPanel::CreateLeftStaticBox(wxSizer* dramPanelSizer)
     wxStaticBoxSizer* staticBoxLeft = new wxStaticBoxSizer(wxVERTICAL, this, "Timings");
 
     // Create a flex grid sizer with 16 rows and 2 columns
-    wxFlexGridSizer* gridSizer = new wxFlexGridSizer(16, 2, 2, 0);
+    wxFlexGridSizer* gridSizer = new wxFlexGridSizer(20, 2, 2, 0);
 
     std::vector<control_def_t> controls = {
         { "CAS", "TCL", true, 0, 2, tcasChoices, false },
-        { "TRCDR", "TRCDR", true, 0, 15, {}, false },
-        { "TRCDW", "TRCDW", true, 0, 15, {}, false },
-        { "TRP", "TRP", true, 0, 15, {}, false },
-        { "TRAS", "TRAS", true, 0, 31, {}, false },
-        { "TRC", "TRC", true, 0, 31, {}, false },
-        { "TRFC", "TRFC", true, 0, 31, {}, false },
+        { "TRCD", "TRCD", true, 0, 4, trcdrpChoices, false },
+        { "TRP", "TRP", true, 0, 15, trcdrpChoices, false },
+        { "TRAS", "TRAS", true, 0, 4, trasChoices, false },
+        //NF2 { "TRC", "TRC", true, 0, 31, {}, false },
+        { "TRFC", "TRFC", true, 0, 31, trfcChoices, false },
         { "CR", "CR", true, 1, 2, tcrChoices, false },
-        { "TDOE", "TDOE", true, 0, 7, {}, false },
-        { "TRRD", "TRRD", true, 0, 7, {}, false },
-        { "TWTP", "TWTP", true, 0, 7, {}, false },
-        { "TWTR", "TWTR", true, 0, 7, {}, false },
-        { "TREXT", "TREXT", true, 0, 3, {}, false },
-        { "TRTP", "TRTP", true, 0, 7, {}, false },
-        { "TRTW", "TRTW", true, 0, 7, {}, false },
+        //NF2 { "TDOE", "TDOE", true, 0, 7, {}, false },
+        //NF2 { "TRRD", "TRRD", true, 0, 7, {}, false },
+        //NF2 { "TWTP", "TWTP", true, 0, 7, {}, false },
+        { "TWR", "TWR", true, 0, 2, twrChoices, false },
+        { "TWR", "TWR", true, 0, 2, twrChoices, false },
+        //NF2 { "TREXT", "TREXT", true, 0, 3, {}, false },
+        //NF2 { "TRTP", "TRTP", true, 0, 7, {}, false },
+        //NF2 { "TRTW", "TRTW", true, 0, 7, {}, false },
         { "TREF", "TREF", true, 0, 7, trefChoices, true },
     };
 
@@ -90,10 +90,10 @@ void DramPanel::CreateRightStaticBoxes(wxSizer* dramPanelSizer)
     wxBoxSizer* rightVerticalSizer = new wxBoxSizer(wxVERTICAL);
 
     wxStaticBoxSizer* staticBoxTopRight = new wxStaticBoxSizer(wxVERTICAL, this, "Advanced");
-    wxStaticBoxSizer* staticBoxBottomRight = new wxStaticBoxSizer(wxVERTICAL, this, "ROMSIP");
+    //wxStaticBoxSizer* staticBoxBottomRight = new wxStaticBoxSizer(wxVERTICAL, this, "ROMSIP");
 
     rightVerticalSizer->Add(staticBoxTopRight, 1, wxEXPAND | wxBOTTOM, 0);
-    rightVerticalSizer->Add(staticBoxBottomRight, 0, wxEXPAND | wxTOP, 0);
+    //rightVerticalSizer->Add(staticBoxBottomRight, 0, wxEXPAND | wxTOP, 0);
 
     dramPanelSizer->Add(rightVerticalSizer, 1, wxEXPAND | wxRIGHT | wxTOP | wxBOTTOM, 5);
 
@@ -134,19 +134,13 @@ void DramPanel::CreateRightStaticBoxes(wxSizer* dramPanelSizer)
     advancedGridSizer->Add(new wxStaticText(advancedStaticBox, wxID_ANY, "Super Bypass"), wxGBPosition(7, 0), wxGBSpan(1, 1), wxALIGN_CENTER_VERTICAL);
     advancedGridSizer->Add(new TTimingComboBox(advancedStaticBox, "SuperBypass", "", wxSize(85, 21), 0, 1, true, booleanChoicesArray), wxGBPosition(7, 1), wxGBSpan(1, 2));
 
-    advancedGridSizer->Add(new wxStaticText(advancedStaticBox, wxID_ANY, "Data Scavenged Rate"), wxGBPosition(8, 0), wxGBSpan(1, 1), wxALIGN_CENTER_VERTICAL);
-    advancedGridSizer->Add(new TTimingComboBox(advancedStaticBox, "DataScavengedRate", "", wxSize(85, 21), 0, 1, true, Utils::ConvertToWxArrayString(dataScavengedRateChoices)), wxGBPosition(8, 1), wxGBSpan(1, 2));
-
-    advancedGridSizer->Add(new wxStaticText(advancedStaticBox, wxID_ANY, "Drive Strength Mode"), wxGBPosition(9, 0), wxGBSpan(1, 1), wxALIGN_CENTER_VERTICAL);
-    advancedGridSizer->Add(new TTimingComboBox(advancedStaticBox, "DriveStrengthMode", "", wxSize(85, 21), 0, 1, true, Utils::ConvertToWxArrayString(driveStrengthModeChoices)), wxGBPosition(9, 1), wxGBSpan(1, 2));
-
     advancedGridSizer->Add(new wxStaticText(advancedStaticBox, wxID_ANY, "Burst Mode"), wxGBPosition(10, 0), wxGBSpan(1, 1), wxALIGN_CENTER_VERTICAL);
-    advancedGridSizer->Add(new TTimingComboBox(advancedStaticBox, "BurstMode", "", wxSize(85, 21), 0, 1, true, Utils::ConvertToWxArrayString(burstModeChoices)), wxGBPosition(10, 1), wxGBSpan(1, 2));
+    advancedGridSizer->Add(new TTimingComboBox(advancedStaticBox, "BurstMode", "", wxSize(85, 21), 0, 1, true, Utils::ConvertToWxArrayString(trasChoices)), wxGBPosition(10, 1), wxGBSpan(1, 2));
 
     staticBoxTopRight->Add(advancedGridSizer, 1, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, 5);
 
 
-    // Romsip controls
+    /*/ NF2 Romsip controls
     wxFlexGridSizer* romsipGridSizer = new wxFlexGridSizer(4, 8, 2, 2);
 
     romsipGridSizer->Add(new wxStaticText(this, wxID_ANY, "48", wxDefaultPosition, wxSize(26, -1), wxTE_CENTER), 0, wxALIGN_BOTTOM | wxTOP, 5);
@@ -186,4 +180,5 @@ void DramPanel::CreateRightStaticBoxes(wxSizer* dramPanelSizer)
     romsipGridSizer->Add(new TAdvancedEdit(this, "Romsip74", ""), 0);
 
     staticBoxBottomRight->Add(romsipGridSizer, 0, wxEXPAND | wxBOTTOM, 5);
+    */
 }
