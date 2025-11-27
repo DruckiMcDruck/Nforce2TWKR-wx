@@ -5,6 +5,9 @@
  * Created:   2024-01-24
  * Copyright: Ivan Rusanov (https://github.com/irusanov)
  * License:
+ **************************************************************
+ * Adapt to VIA KT600 by Tzk
+ *
  **************************************************************/
 
 #include <windows.h>
@@ -107,7 +110,7 @@ Nforce2TWKRFrame::Nforce2TWKRFrame(wxWindow* parent, wxWindowID id): cpu(NULL), 
     SetIcon(appIcon16x16);
     //SetClientSize(wxSize(380, 478));
     SetMaxClientSize(wxSize(380, -1));
-    SetTitle(_("NForce2 TWKR " + Utils::GetAppVersion()));
+    SetTitle(_("VIA KT600 TWKR " + Utils::GetAppVersion()));
     Center(wxCENTER_ON_SCREEN);
 
     // MainPanel

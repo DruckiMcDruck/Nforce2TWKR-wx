@@ -7,7 +7,7 @@
 
 Cpu::Cpu() {
     if (!pll.init()) {
-        throw "Not a nForce2 chipset!";
+        throw "Not a VIA KT600 chipset!";
     }
     InitSystemInfo();
 }
