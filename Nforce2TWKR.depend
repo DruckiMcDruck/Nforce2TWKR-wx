@@ -8252,7 +8252,7 @@
 1587557368 d:\cblegacy\codeblocks\wxwidgets-3.0.5\include\wx\univ\theme.h
 	"wx/string.h"
 
-1764240514 d:\olli github\nforce2twkr-wx\nforce2twkrmain.h
+1764243935 d:\olli github\nforce2twkr-wx\nforce2twkrmain.h
 	<string>
 	"Constants.h"
 	"Types.h"
@@ -9752,7 +9752,7 @@
 
 1587557368 d:\cblegacy\codeblocks\wxwidgets-3.0.5\include\wx\msw\rcdefs.h
 
-1764232264 source:d:\olli github\nforce2twkr-wx\src\appsettings.cpp
+1764243856 source:d:\olli github\nforce2twkr-wx\src\appsettings.cpp
 	"AppSettings.h"
 
 1764232264 source:d:\olli github\nforce2twkr-wx\src\components\tadvancededit.cpp
@@ -9855,7 +9855,7 @@
 	<wx/string.h>
 	"Constants.h"
 
-1764240485 source:d:\olli github\nforce2twkr-wx\nforce2twkrmain.cpp
+1764243811 source:d:\olli github\nforce2twkr-wx\nforce2twkrmain.cpp
 	<windows.h>
 	"Nforce2TWKRMain.h"
 	<wx/aboutdlg.h>
@@ -9865,7 +9865,6 @@
 	"dialogs/ProfilePreloadWindow.h"
 	"dialogs/ProfileSaveWindow.h"
 	"dialogs/SettingsWindow.h"
-	"dialogs/ValidationBotWindow.h"
 	"Registers.h"
 
 1587557368 d:\cblegacy\codeblocks\wxwidgets-3.0.5\include\wx\aboutdlg.h

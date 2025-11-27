@@ -16,10 +16,6 @@ void AppSettings::Load() {
     Settings.Read("Options/WindowTop", &WindowTop, 0);
     Settings.Read("Options/WindowLeft", &WindowLeft, 0);
 
-    Settings.Read("Bot/CpuzPath", &CpuzPath, "");
-    Settings.Read("Bot/Sleep", &Sleep, 6);
-    Settings.Read("Bot/Step", &Step, 0);
-    Ultra = Settings.ReadBool("Bot/Ultra", false);
 }
 
 void AppSettings::Save() {
@@ -34,10 +30,6 @@ void AppSettings::Save() {
         Settings.Write("Options/WindowLeft", WindowLeft);
     }
 
-    Settings.Write("Bot/CpuzPath", CpuzPath);
-    Settings.Write("Bot/Sleep", Sleep);
-    Settings.Write("Bot/Step", Step);
-    Settings.Write("Bot/Ultra", Ultra);
 }
 
 void AppSettings::Reset() {
