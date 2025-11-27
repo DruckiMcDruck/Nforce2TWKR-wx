@@ -38,11 +38,6 @@ public:
         WindowTop = Settings->ReadInteger("Options", "WindowTop", 0);
         WindowLeft = Settings->ReadInteger("Options", "WindowLeft", 0);
 
-        CpuzPath = Settings->ReadString("Bot", "CpuzPath", "");
-        Sleep = Settings->ReadInteger("Bot", "Sleep", 6);
-        Step = Settings->ReadInteger("Bot", "Step", 0);
-        Ultra = Settings->ReadBool("Bot", "Ultra", false);
-
         // Settings->Free();
 
         delete Settings;
@@ -71,10 +66,6 @@ public:
             Settings->WriteInteger("Options", "WindowLeft", 0);
         }
 
-        Settings->WriteString("Bot", "CpuzPath", CpuzPath);
-        Settings->WriteInteger("Bot", "Sleep", Sleep);
-        Settings->WriteInteger("Bot", "Step", Step);
-        Settings->WriteBool("Bot", "Ultra", Ultra);
 
         delete Settings;
     }
@@ -84,5 +75,4 @@ public:
         load();
     }
 };
-#endif // header guard 
-
+#endif // header guard
