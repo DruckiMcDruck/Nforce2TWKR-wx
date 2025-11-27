@@ -120,12 +120,14 @@ Nforce2TWKRFrame::Nforce2TWKRFrame(wxWindow* parent, wxWindowID id): cpu(NULL), 
     }
 
     dramPanel = new DramPanel(mainTabs);
-    dram2Panel = new Dram2Panel(mainTabs);
+    // hide dram2 tab
+    //dram2Panel = new Dram2Panel(mainTabs);
     chipsetPanel = new ChipsetPanel(mainTabs, cpu);
     infoPanel = new InfoPanel(mainTabs, cpu);
 
     mainTabs->AddPage(dramPanel, _T("DRAM"), true);
-    mainTabs->AddPage(dram2Panel, _T("DRAM2"), true);
+    // hide dram2 tab
+    //mainTabs->AddPage(dram2Panel, _T("DRAM2"), true);
     mainTabs->AddPage(chipsetPanel, _T("Chipset"));
     mainTabs->AddPage(infoPanel, _T("Info"));
 
