@@ -230,10 +230,13 @@ void Nforce2TWKRFrame::OnRefreshButtonClick(wxCommandEvent& event) {
         RefreshDramTimings();
         break;
     case 1:
+        RefreshDramTimings();
+        break;
+    case 2:
         RefreshChipsetTimings();
         chipsetPanel->Update();
         break;
-    case 2:
+    case 3:
         infoPanel->Update();
         break;
     default:
