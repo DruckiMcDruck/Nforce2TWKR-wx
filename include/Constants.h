@@ -74,20 +74,20 @@ const int fid_codes[32] = {
 const timing_def_t timingDefs[] = {
     // name,                    b,  d,  f, reg, offset, bits
     { "CAS",                    0,  0,  0, 0x64,  4,  2 }, // KT600
-
-
-    { "TRFC",                   0,  0,  0, 0x60,  0,  2 }, // KT600
-    { "TRAS",                   0,  0,  0, 0x64,  6,  2 }, // KT600
     { "TRCD",                   0,  0,  0, 0x64,  0,  2 }, // KT600
     { "TRP",                    0,  0,  0, 0x60,  6,  2 }, // KT600
+    { "TRAS",                   0,  0,  0, 0x64,  6,  2 }, // KT600
+
+    { "TRFC",                   0,  0,  0, 0x60,  0,  2 }, // KT600
+
+    // CR is set per Bank -> special solution needed on KT600
+    //{ "CR",                     0,  0,  1, 0x84, 29,  1 },
 
     { "TAC",                    0,  0,  0, 0x64, 22,  1 }, // KT600
     { "TWTR (DDR400)",          0,  0,  0, 0x6C,  0,  1 }, // KT600
     { "TRTW",                   0,  0,  0, 0x68, 31,  1 }, // KT600
     { "Burst Refresh",          0,  0,  0, 0x68, 30,  1 }, // KT600
 
-    // CR is set per Bank -> special solution needed on KT600
-    //{ "CR",                     0,  0,  1, 0x84, 29,  1 },
 
 
     { "TREF",                   0,  0,  0, 0x68, 28,  8 }, // KT600

@@ -28,21 +28,24 @@ void DramPanel::CreateLeftStaticBox(wxSizer* dramPanelSizer)
     wxFlexGridSizer* gridSizer = new wxFlexGridSizer(20, 2, 2, 0);
 
     std::vector<control_def_t> controls = {
-        { "CAS", "TCL", true, 0, 2, tcasChoices, false },
+        { "CAS",  "TCL", true, 0, 2, tcasChoices, false },
         { "TRCD", "TRCD", true, 0, 4, trcdrpChoices, false },
-        { "TRP", "TRP", true, 0, 15, trcdrpChoices, false },
+        { "TRP",  "TRP", true, 0, 15, trcdrpChoices, false },
         { "TRAS", "TRAS", true, 0, 4, trasChoices, false },
         //NF2 { "TRC", "TRC", true, 0, 31, {}, false },
         { "TRFC", "TRFC", true, 0, 31, trfcChoices, false },
-        { "CR", "CR", true, 1, 2, tcrChoices, false },
-        //NF2 { "TDOE", "TDOE", true, 0, 7, {}, false },
-        //NF2 { "TRRD", "TRRD", true, 0, 7, {}, false },
-        //NF2 { "TWTP", "TWTP", true, 0, 7, {}, false },
+        { "CR",   "CR", true, 1, 2, tcrChoices, false },
+        { "TAC",  "TAC", true, 0, 7, tacChoices, false },
+        { "TWTR (DDR400)", "TWTR", true, 0, 7, twtrChoices, false },
+        { "TRTW", "TRTW", true, 0, 7, {}, false },
         { "TWR", "TWR", true, 0, 2, twrChoices, false },
-        { "TWR", "TWR", true, 0, 2, twrChoices, false },
+
+        { "Burst Refresh", "Burst Refresh", true, 0, 7, {}, false },
+        { "Bank Interleave", "Bank Interleave", true, 0, 2, BankInterleaveChoices, false },
+
         //NF2 { "TREXT", "TREXT", true, 0, 3, {}, false },
         //NF2 { "TRTP", "TRTP", true, 0, 7, {}, false },
-        //NF2 { "TRTW", "TRTW", true, 0, 7, {}, false },
+
         { "TREF", "TREF", true, 0, 7, trefChoices, true },
     };
 

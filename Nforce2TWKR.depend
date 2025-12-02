@@ -8269,7 +8269,7 @@
 	"panels/InfoPanel.h"
 	"panels/ChipsetPanel.h"
 
-1764265606 d:\olli github\nforce2twkr-wx\include\constants.h
+1764266448 d:\olli github\nforce2twkr-wx\include\constants.h
 	"Types.h"
 
 1764232264 d:\olli github\nforce2twkr-wx\utils\utils.h
@@ -9855,7 +9855,7 @@
 	<wx/string.h>
 	"Constants.h"
 
-1764265715 source:d:\olli github\nforce2twkr-wx\nforce2twkrmain.cpp
+1764266065 source:d:\olli github\nforce2twkr-wx\nforce2twkrmain.cpp
 	<windows.h>
 	"Nforce2TWKRMain.h"
 	<wx/aboutdlg.h>
